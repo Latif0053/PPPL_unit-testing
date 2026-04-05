@@ -19,3 +19,16 @@ Jika kamu ingin melihat kode dari pertemuan tertentu, kamu bisa berpindah branch
 1. **Lihat daftar semua branch yang tersedia:**
    ```bash
    git branch -a
+2. **Pindah ke branch pertemuan tertentu (Contoh: Pertemuan 2):**
+   ```bash
+   git checkout Pertemuan2UnitTestingLifeCycle
+
+3. **Kembali ke branch utama (Pertemuan 1):**
+   ```bash
+   git checkout main
+
+---
+
+## 📋 List Branch
+- Pertemuan 1 : master
+- Pertemuan 2 : Pertemuan2UnitTestingLifeCycle
