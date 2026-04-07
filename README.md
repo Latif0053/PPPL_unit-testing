@@ -32,3 +32,4 @@ Jika kamu ingin melihat kode dari pertemuan tertentu, kamu bisa berpindah branch
 ## 📋 List Branch
 - Pertemuan 1 : master
 - Pertemuan 2 : Pertemuan2UnitTestingLifeCycle
+- Pertemuan 3 : Pertemuan3ParameterizedTest
