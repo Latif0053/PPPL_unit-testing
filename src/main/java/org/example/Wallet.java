@@ -6,6 +6,7 @@ import java.util.List;
 public class Wallet {
 
     private String owner;
+    private Owner ownerData;
     private List<String> cards;
     private double cash;
 
@@ -25,6 +26,10 @@ public class Wallet {
         return owner;
     }
 
+    public Owner getOwnerData() {
+        return ownerData;
+    }
+
     public List<String> getCards() {
         return cards;
     }
@@ -40,20 +45,30 @@ public class Wallet {
         }
     }
 
+    public void setOwner(Owner owner) {
+        if (owner != null) {
+            this.ownerData = owner;
+        }
+    }
     // Deposit money
     public void deposit(double amount) {
-        if (amount > 0) {
-            cash += amount;
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Deposit harus lebih dari 0");
         }
+        cash += amount;
     }
 
     // Withdraw money
-    public boolean withdraw(double amount) {
-        if (amount > 0 && amount <= cash) {
-            cash -= amount;
-            return true;
+    public void withdraw(double amount) {
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdraw harus lebih dari 0");
         }
-        return false;
+
+        if (amount > cash) {
+            throw new InsufficientFundsException("Saldo tidak mencukupi");
+        }
+
+        cash -= amount;
     }
 
     // Add card

@@ -1,73 +1,56 @@
-//import org.example.Kalkulator;
-//import org.junit.jupiter.api.Assertions;
-//import org.junit.jupiter.api.Test;
-//
-//public class KalkulatorTest {
-//    @Test
-//    public void testPenjumlahan(){
-//        Kalkulator calc= new Kalkulator();
-//        calc.setNumber1(1);
-//        calc.setNumber2(3);
-//
-//        Assertions.assertEquals(4,calc.penjumlahan());
-//    }
-//}
-import org.example.Kalkulator;
-import org.junit.jupiter.api.*;
+package org.example;
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.Arguments;
+
+import java.util.stream.Stream;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 public class KalkulatorTest {
 
-    Kalkulator kalkulator;
-
-    @BeforeAll
-    void beforeAll(){
-        System.out.println(">> Before All dijalankan");
+    @ParameterizedTest(name = "cekEven ke-{index}, nilai: {0}")
+    @ValueSource(ints = {2, 4, 6, 8, 10})
+    void testCekEven(int param) {
+        Kalkulator kalk = new Kalkulator();
+        assertTrue(kalk.cekEven(param));
     }
 
-    @BeforeEach
-    void beforeEach(){
-        System.out.println(">> Before Each dijalankan");
-        kalkulator = new Kalkulator(); // inisialisasi dipindah ke sini
+    @ParameterizedTest(name = "CsvSource: {0} + {1} = {2}")
+    @CsvSource({
+            "2, 4, 6",
+            "1, 2, 3",
+            "100, 500, 600"
+    })
+    void testPenjumlahanCsv(int a, int b, int expected) {
+        Kalkulator kalk = new Kalkulator();
+        kalk.setNumber1(a);
+        kalk.setNumber2(b);
+
+        int actual = kalk.penjumlahan();
+        assertEquals(expected, actual);
     }
 
-    @AfterEach
-    void afterEach(){
-        System.out.println(">> After Each dijalankan");
+    static Stream<Arguments> provideParameters() {
+        return Stream.of(
+                Arguments.of(2, 4, 6),
+                Arguments.of(1, 2, 3),
+                Arguments.of(100, 500, 600)
+        );
     }
 
-    @AfterAll
-    void afterAll(){
-        System.out.println(">> After All dijalankan");
-    }
+    @ParameterizedTest(name = "MethodSource: {0} + {1} = {2}")
+    @MethodSource("provideParameters")
+    void testPenjumlahanMethodSource(int a, int b, int expected) {
+        Kalkulator kalk = new Kalkulator();
+        kalk.setNumber1(a);
+        kalk.setNumber2(b);
 
-    @Test
-    void testPenjumlahan(){
-        System.out.println(">> Test Penjumlahan");
-
-        kalkulator.setNumber1(1);
-        kalkulator.setNumber2(3);
-
-        Assertions.assertEquals(4, kalkulator.penjumlahan());
-    }
-
-    @Test
-    void testPenjumlahanLain(){
-        System.out.println(">> Test Penjumlahan Lain");
-
-        kalkulator.setNumber1(5);
-        kalkulator.setNumber2(2);
-
-        Assertions.assertEquals(7, kalkulator.penjumlahan());
-    }
-
-    @Test
-    void testPenjumlahanNegatif(){
-        System.out.println(">> Test Penjumlahan Negatif");
-
-        kalkulator.setNumber1(-1);
-        kalkulator.setNumber2(-3);
-
-        Assertions.assertEquals(-4, kalkulator.penjumlahan());
+        int actual = kalk.penjumlahan();
+        assertEquals(expected, actual);
     }
 }

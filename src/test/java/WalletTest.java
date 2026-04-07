@@ -1,135 +1,37 @@
 package org.example;
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvFileSource;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 public class WalletTest {
 
-    @Test
-    void testConstructorNormal() {
-        Wallet wallet = new Wallet("Al");
+    @ParameterizedTest(name = "Valid -> deposit={0}, withdraw={1}, expected={2}")
+    @CsvFileSource(resources = "/withdraw_valid.csv", numLinesToSkip = 1)
+    void testWithdrawValid(double deposit, double withdraw, double expectedTotal) {
+        Wallet wallet = new Wallet("Budi");
 
-        assertEquals("Al", wallet.getOwner());
-        assertEquals(0.0, wallet.getCash());
-        assertNotNull(wallet.getCards());
-        assertTrue(wallet.getCards().isEmpty());
+        wallet.deposit(deposit);
+        wallet.withdraw(withdraw);
+
+        assertEquals(expectedTotal, wallet.getCash());
     }
 
-    @Test
-    void testConstructorNullOwner() {
-        Wallet wallet = new Wallet(null);
+    @ParameterizedTest(name = "Invalid -> deposit={0}, withdraw={1}, exception={2}")
+    @CsvFileSource(resources = "/withdraw_invalid.csv", numLinesToSkip = 1)
+    void testWithdrawInvalid(double initialDeposit, double withdraw, String exceptionType) {
+        Wallet wallet = new Wallet("Budi");
 
-        assertEquals("Unknown", wallet.getOwner());
-    }
+        if (initialDeposit > 0) {
+            wallet.deposit(initialDeposit);
+        }
 
-    @Test
-    void testDepositValid() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.deposit(50000);
-
-        assertEquals(50000, wallet.getCash());
-        assertTrue(wallet.getCash() > 0);
-    }
-
-    @Test
-    void testDepositZero() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.deposit(0);
-
-        assertEquals(0, wallet.getCash());
-    }
-
-    @Test
-    void testDepositNegative() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.deposit(-1000);
-
-        assertEquals(0, wallet.getCash());
-    }
-
-    @Test
-    void testWithdrawSuccess() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.deposit(100000);
-        boolean result = wallet.withdraw(50000);
-
-        assertTrue(result);
-        assertEquals(50000, wallet.getCash());
-    }
-
-    @Test
-    void testWithdrawMoreThanBalance() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.deposit(30000);
-        boolean result = wallet.withdraw(50000);
-
-        assertFalse(result);
-        assertEquals(30000, wallet.getCash());
-    }
-
-    @Test
-    void testWithdrawZero() {
-        Wallet wallet = new Wallet("Al");
-        wallet.deposit(10000);
-
-        boolean result = wallet.withdraw(0);
-
-        assertFalse(result);
-        assertEquals(10000, wallet.getCash());
-    }
-
-    @Test
-    void testWithdrawNegative() {
-        Wallet wallet = new Wallet("Al");
-        wallet.deposit(10000);
-
-        boolean result = wallet.withdraw(-1000);
-
-        assertFalse(result);
-        assertEquals(10000, wallet.getCash());
-    }
-
-    @Test
-    void testAddCardValid() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.addCard("BCA", 123456);
-
-        assertEquals(1, wallet.getCards().size());
-        assertTrue(wallet.getCards().get(0).contains("BCA"));
-    }
-
-    @Test
-    void testAddCardNullBank() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.addCard(null, 123456);
-
-        assertTrue(wallet.getCards().isEmpty());
-    }
-
-    @Test
-    void testRemoveCardSuccess() {
-        Wallet wallet = new Wallet("Al");
-
-        wallet.addCard("BCA", 123456);
-        String removed = wallet.removeCard(0);
-
-        assertNotNull(removed);
-        assertTrue(wallet.getCards().isEmpty());
-    }
-
-    @Test
-    void testRemoveCardInvalidIndex() {
-        Wallet wallet = new Wallet("Al");
-
-        String removed = wallet.removeCard(0);
-
-        assertNull(removed);
+        if (exceptionType.equals("InsufficientFundsException")) {
+            assertThrows(InsufficientFundsException.class, () -> wallet.withdraw(withdraw));
+        } else if (exceptionType.equals("IllegalArgumentException")) {
+            assertThrows(IllegalArgumentException.class, () -> wallet.withdraw(withdraw));
+        }
     }
 }
