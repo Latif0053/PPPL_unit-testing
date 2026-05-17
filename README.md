@@ -30,6 +30,14 @@ Jika kamu ingin melihat kode dari pertemuan tertentu, kamu bisa berpindah branch
 ---
 
 ## 📋 List Branch
-- Pertemuan 1 : master
-- Pertemuan 2 : Pertemuan2UnitTestingLifeCycle
-- Pertemuan 3 : Pertemuan3ParameterizedTest
+- Pertemuan 1 : kontrak perkuliahan [tak ada branch]
+- Pertemuan 2 : master
+- Pertemuan 3 : Pertemuan2UnitTestingLifeCycle
+- Pertemuan 4 : Pertemuan3ParameterizedTest
+- Pertemuan 5 : Pertemuan4Mockito
+- Pertemuan 6 : []
+- Pertemuan 7 : Tugas Kelompok Non-Functional Test [tak ada branch]
+- Pertemuan 8 : UTS
+- Pertemuan 9 : Pertemuan8SeleniumGetStarted
+
+---
