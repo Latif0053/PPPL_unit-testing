@@ -1,4 +1,4 @@
-# PPPL P1 - Unit Testing 🚀
+# PPPL - Unit Testing 🚀
 
 Repository ini berisi kumpulan kode program dan latihan dari mata kuliah **Praktikum Pengembangan Perangkat Lunak (PPPL)**, khususnya pada topik **Unit Testing**.
 
