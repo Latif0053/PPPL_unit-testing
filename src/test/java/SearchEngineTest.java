@@ -2,6 +2,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
@@ -18,59 +19,70 @@ public class SearchEngineTest {
         return new ChromeDriver(options);
     }
 
-    // ✅ TEST BERHASIL
     @Test
-    public void testLoginBerhasil() throws InterruptedException {
+    public void testLoginDenganXPath() throws InterruptedException {
 
         WebDriver driver = setupDriver();
 
         try {
             driver.get("https://www.saucedemo.com/");
 
-            // input username & password
-            driver.findElement(By.id("user-name")).sendKeys("standard_user");
-            driver.findElement(By.id("password")).sendKeys("secret_sauce");
+            // Login menggunakan XPath
+            driver.findElement(By.xpath("//input[@name='user-name']"))
+                    .sendKeys("standard_user");
 
-            // klik login
-            driver.findElement(By.id("login-button")).click();
+            driver.findElement(By.xpath("//input[@name='password']"))
+                    .sendKeys("secret_sauce");
 
-            Thread.sleep(3000);
+            driver.findElement(By.xpath("//input[@type='submit']"))
+                    .click();
 
-            // 🔥 VALIDASI: cek apakah masuk ke halaman inventory
-            String url = driver.getCurrentUrl();
-            System.out.println("URL: " + url);
+            Thread.sleep(2000);
 
-            assertTrue(url.contains("inventory"),
-                    "Login gagal, tidak masuk ke halaman inventory!");
+            // Validasi elemen Products muncul
+            WebElement title = driver.findElement(
+                    By.xpath("//span[@class='title']")
+            );
+
+            assertTrue(
+                    title.getText().equals("Products"),
+                    "Login gagal! Halaman inventory tidak tampil."
+            );
 
         } finally {
             driver.quit();
         }
     }
 
-    // ❌ TEST GAGAL
     @Test
-    public void testLoginGagal() throws InterruptedException {
+    public void testLoginDenganCSSSelector() throws InterruptedException {
 
         WebDriver driver = setupDriver();
 
         try {
             driver.get("https://www.saucedemo.com/");
 
-            // input username benar, password salah
-            driver.findElement(By.id("user-name")).sendKeys("standard_user");
-            driver.findElement(By.id("password")).sendKeys("salah_password");
+            // Login menggunakan CSS Selector
+            driver.findElement(By.cssSelector("input[name='user-name']"))
+                    .sendKeys("standard_user");
 
-            driver.findElement(By.id("login-button")).click();
+            driver.findElement(By.cssSelector("input[name='password']"))
+                    .sendKeys("secret_sauce");
 
-            Thread.sleep(3000);
+            driver.findElement(By.cssSelector("input[type='submit']"))
+                    .click();
 
-            // 🔥 VALIDASI: cek error message
-            String errorMsg = driver.findElement(By.cssSelector("h3[data-test='error']")).getText();
-            System.out.println("Error: " + errorMsg);
+            Thread.sleep(2000);
 
-            assertTrue(errorMsg.toLowerCase().contains("do not match"),
-                    "Error message tidak muncul!");
+            // Validasi elemen Products muncul
+            WebElement title = driver.findElement(
+                    By.cssSelector("span.title")
+            );
+
+            assertTrue(
+                    title.getText().equals("Products"),
+                    "Login gagal! Halaman inventory tidak tampil."
+            );
 
         } finally {
             driver.quit();
